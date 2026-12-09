@@ -38,9 +38,9 @@ Configure the Pages Git integration with:
 - Web Analytics: no repository snippet or build integration; dashboard-managed
   state must be checked against the delivered response and publicly disclosed.
 
-The repository's `.nvmrc` pins Node 26.14.0, which the Pages build image
-installs for every build (it accepts any Node version there). Limit the
-Cloudflare Workers & Pages GitHub App installation to `atrinik/website` and
+The repository's `.nvmrc` pins Node 26.14.0; Pages build image v3 installs the
+version named there for every build, and takes npm from `packageManager`. Limit
+the Cloudflare Workers & Pages GitHub App installation to `atrinik/website` and
 periodically review its repository access. Routine production and preview
 builds require no Cloudflare API token in GitHub.
 
