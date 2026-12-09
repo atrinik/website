@@ -64,7 +64,8 @@ transformation, purpose, and notice records live in `src/data/icons.json`.
 
 ## Development
 
-Use Node 24.18.1 and npm 11.16.0:
+Use Node 26.15.0 from `.nvmrc` and the npm 11.21.3 it bundles, as `package.json`
+records:
 
 ```sh
 npm ci

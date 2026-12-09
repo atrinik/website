@@ -5,10 +5,10 @@
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=24.18.1 <25",
-    "npm": ">=11.16.0 <12"
+    "node": ">=26.15.0 <27",
+    "npm": ">=11.21.3 <12"
   },
-  "packageManager": "npm@11.16.0",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "node tools/astro.mjs dev",
     "format": "prettier --write .",
