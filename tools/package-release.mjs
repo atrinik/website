@@ -5,6 +5,9 @@ import { execFileSync } from "node:child_process";
 import { filesBelow } from "./site-contract.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+const { packageManager } = JSON.parse(
+  await readFile(resolve(root, "package.json"), "utf8"),
+);
 const output = resolve(root, "build/release-dry-run");
 await mkdir(resolve(root, "build"), { recursive: true });
 try {
@@ -62,7 +65,7 @@ for (const path of await filesBelow(resolve(root, "dist"))) {
 }
 await writeFile(
   resolve(output, "deployment-provenance.json"),
-  `${JSON.stringify({ schemaVersion: 1, revision, node: process.version, packageManager: "npm@11.16.0", source: "atrinik/website", files: records }, null, 2)}\n`,
+  `${JSON.stringify({ schemaVersion: 1, revision, node: process.version, packageManager, source: "atrinik/website", files: records }, null, 2)}\n`,
   { flag: "wx" },
 );
 const { openSync } = await import("node:fs");

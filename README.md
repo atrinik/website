@@ -64,9 +64,12 @@ transformation, purpose, and notice records live in `src/data/icons.json`.
 
 ## Development
 
-Use Node 24.18.1 and npm 11.16.0:
+Use Node 26.14.0 and npm 11.16.0 from `.nvmrc` and `package.json`. Node 26
+bundles a newer npm and no longer includes Corepack, which this repository does
+not use, so install the pinned npm explicitly, as CI does:
 
 ```sh
+npm install --global npm@11.16.0
 npm ci
 npm run check
 npm run build
