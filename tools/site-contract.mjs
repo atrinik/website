@@ -8,7 +8,9 @@ export const limits = Object.freeze({
   cssBytes: 40_000,
   imageBytes: 700_000,
   javascriptBytes: 20_000,
-  requests: 18,
+  // Every generated file, counted in docs/ARCHITECTURE.md. A new route raises
+  // this deliberately; it is not headroom.
+  requests: 19,
 });
 
 const rasterImageExtensions = new Set([
@@ -30,8 +32,8 @@ const mediaLicenses = new Set([
   "GPL-2.0-or-later",
 ]);
 const establishedRedirects = new Map([
-  ["/page/installing_atrinik_client*", "/downloads/"],
-  ["/page/how_to_play*", "/downloads/"],
+  ["/page/installing_atrinik_client*", "/play/"],
+  ["/page/how_to_play*", "/play/"],
   ["/page/starter_guide*", "/downloads/"],
   ["/page/player_guide*", "/downloads/"],
   ["/page/servers_list*", "/downloads/"],
@@ -442,7 +444,7 @@ export function validateRedirects(source) {
       fields.length !== 3 ||
       !fields[0].startsWith("/page/") ||
       !fields[0].endsWith("*") ||
-      !new Set(["/about/", "/downloads/"]).has(fields[1]) ||
+      !new Set(["/about/", "/downloads/", "/play/"]).has(fields[1]) ||
       fields[2] !== "301" ||
       redirects.has(fields[0])
     )

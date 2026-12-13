@@ -226,6 +226,7 @@ const expectedSitemapUrls = [
   "https://atrinik.org/",
   "https://atrinik.org/about/",
   "https://atrinik.org/downloads/",
+  "https://atrinik.org/play/",
   "https://atrinik.org/licenses/",
 ];
 if (sitemapUrls.join("\n") !== expectedSitemapUrls.join("\n"))

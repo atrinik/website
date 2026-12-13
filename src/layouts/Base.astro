@@ -13,6 +13,7 @@ const { metadata } = Astro.props;
 const currentPath = Astro.url.pathname;
 const navigation = [
   { label: "Home", href: "/" },
+  { label: "Play", href: "/play/" },
   { label: "About", href: "/about/" },
   { label: "Downloads", href: "/downloads/" },
   { label: "Licenses", href: "/licenses/" },
@@ -132,6 +133,7 @@ const isCurrent = (href: string) =>
         <div class="footer-links">
           <div>
             <h2>Explore</h2>
+            <a href="/play/">How to play</a>
             <a href="/about/">About Atrinik</a>
             <a href="/downloads/">Downloads</a>
             <a href="/licenses/">Licenses</a>

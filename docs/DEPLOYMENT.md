@@ -221,8 +221,10 @@ npm run build
 npm run deploy:dry-run
 ```
 
-Verify `/`, `/about/`, `/downloads/`, `/licenses/`, `/404.html`, `_headers`,
-`_routes.json`, the `/api` checks above,
+Verify `/`, `/about/`, `/downloads/`, `/play/`, `/licenses/`, `/404.html`,
+`_headers`, `_routes.json`, the `/page/how_to_play` and
+`/page/installing_atrinik_client` redirects to `/play/`, the `/api` checks
+above,
 narrow and desktop keyboard behavior, no-JavaScript rendering, TLS, the apex
 canonical, and the permanent `www` redirect. Compare `dist/` with production
 and preview responses, recording provider-injected scripts, beacons,

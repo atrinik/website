@@ -4,8 +4,8 @@ Astro compiles typed local data and `.astro` templates to static HTML and CSS.
 Two narrow dynamic pieces, defined by
 [atrinik/website#75](https://github.com/atrinik/website/issues/75), sit beside
 that static output: Cloudflare Pages Functions that answer only `/api/*`, and
-one self-hosted module script that progressively enhances the downloads and
-home pages. Every page remains complete without either. Besides that module,
+one self-hosted module script that progressively enhances the home,
+downloads, and play pages. Every page remains complete without either. Besides that module,
 the only permitted `script` element is inert `type="application/ld+json"`
 data generated locally with `<`, `>`, `&`, and JavaScript line separators
 escaped before raw HTML insertion. `src/data` is the schema-validated catalog
@@ -28,7 +28,10 @@ structured identity and retains `noindex, nofollow`.
 ## Classic downloads and server status
 
 Downloads remain in their owning GitHub releases; the site never hosts a
-binary. The static downloads page links to
+binary. `/downloads/` owns the release evidence; `/play/` owns the player
+journey from that download to a first character and links back to it for
+file names, platform requirements, and checksums rather than restating
+them. The static downloads page links to
 `https://github.com/atrinik/classic/releases/latest` with Windows ZIP and
 Linux AppImage guidance, so it works without JavaScript, without the API, and
 when any lookup fails.
@@ -188,9 +191,18 @@ JavaScript files, and module code that uses HTML sinks, storage, cookies,
 beacons, dynamic code, unreviewed origins, or unreviewed `/api` paths. It also
 requires `_routes.json` to include exactly `/api/*`. It parses the JSON-LD,
 compares it with visible metadata and canonical identity, and enforces at most
-18 generated files, 900,000 bytes total, 140,000 aggregate HTML bytes, 40,000
+19 generated files, 900,000 bytes total, 140,000 aggregate HTML bytes, 40,000
 aggregate CSS bytes, 700,000 aggregate raster image bytes, and 20,000
 JavaScript bytes.
+
+The file cap is an exact count of the build, not headroom: six HTML pages
+(home, about, downloads, play, licenses, and 404), one stylesheet, the hashed
+Classic module, four catalogued WebP images, two SVG icons, `robots.txt`,
+`sitemap.xml`, `_headers`, `_redirects`, and `_routes.json`. It rose from 18
+to 19 when [atrinik/website#28](https://github.com/atrinik/website/issues/28)
+added `/play/`. A route, asset, or generated file that changes the count
+raises or lowers it in the same change, with this list; the byte budgets
+stay fixed.
 Published image filenames are content-addressed for immutable caching, and
 images below the fold are lazy-loaded. Artwork uses its intrinsic aspect ratio
 and an automatic rendered height so neither the portrait hero nor landscape
