@@ -1,0 +1,274 @@
+---
+import Base from "../layouts/Base.astro";
+import ServerStatus from "../components/ServerStatus.astro";
+import { indexablePage } from "../lib/metadata";
+
+// Every step below follows the Classic client and server at the release the
+// downloads page offers. Version, file, checksum, and platform-requirement
+// details stay on /downloads/, which owns them; this page links there instead
+// of repeating them.
+const metadata = indexablePage({
+  title: "How to play Atrinik Classic: install, connect, and begin",
+  description:
+    "Install Atrinik Classic on Windows or Linux, join the official server, create an account and a character, and learn the keys for your first steps.",
+  canonicalPath: "/play/",
+});
+---
+
+<Base metadata={metadata}>
+  <header class="page-hero">
+    <p class="eyebrow">Start playing</p>
+    <h1 class="page-title">From download to your first steps.</h1>
+    <p class="page-lede">
+      Atrinik Classic is the game you can play today. This guide takes you from
+      the download to your first character on the official server, with no
+      developer tools needed.
+    </p>
+    <ServerStatus />
+  </header>
+
+  <section class="section" aria-labelledby="needs-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Before you begin</p>
+      <h2 id="needs-heading">What you need</h2>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card">
+        <h3>A Windows or Linux PC</h3>
+        <p>
+          Classic runs on 64-bit x86 Windows and Linux. There is no macOS
+          client. The <a href="/downloads/#classic-download">downloads page</a>{" "}
+          lists the exact requirements for each file.
+        </p>
+      </article>
+      <article class="detail-card">
+        <h3>Graphics hardware</h3>
+        <p>
+          The client draws the game with your graphics processor through Vulkan
+          or Direct3D 12 and has no software fallback, so keep your graphics
+          drivers up to date.
+        </p>
+      </article>
+      <article class="detail-card">
+        <h3>An internet connection</h3>
+        <p>
+          The game files arrive from the server when you connect, so there is
+          nothing else to install. You create your account inside the game; this
+          website never asks for it.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Getting started</p>
+      <h2 id="steps-heading">Six steps into the world</h2>
+      <p>
+        Button and tab names below appear exactly as they do in the game client.
+      </p>
+    </div>
+    <ol class="play-steps" role="list">
+      <li class="detail-card">
+        <p class="eyebrow">Step 1</p>
+        <h3>Download the client</h3>
+        <p>
+          Open the{" "}
+          <a href="/downloads/#classic-download">Classic downloads page</a> and
+          choose the file for your system: the Windows ZIP or the Linux
+          AppImage. Every release lists a SHA-256 checksum for each file, so you
+          can check that your download arrived intact.
+        </p>
+      </li>
+      <li class="detail-card">
+        <p class="eyebrow">Step 2</p>
+        <h3>Unpack and start it</h3>
+        <p>
+          <strong>Windows:</strong> extract the whole ZIP into one folder, keep
+          its files together, and run <code>atrinik.exe</code>.
+        </p>
+        <p>
+          <strong>Linux:</strong> make the AppImage executable with{" "}
+          <code>chmod +x</code>, then run it. If it cannot start because FUSE is
+          unavailable, run it with <code>--appimage-extract-and-run</code>.
+        </p>
+        <p>
+          The client does not update itself. To upgrade, download the new
+          release and replace the old client. Your settings live in your user
+          profile, so updates within the same major version keep them.
+        </p>
+      </li>
+      <li class="detail-card">
+        <p class="eyebrow">Step 3</p>
+        <h3>Choose the official server</h3>
+        <p>
+          The client opens on a server list. Once it has loaded, select{" "}
+          <strong>Atrinik Official Server</strong> and choose{" "}
+          <strong>Play</strong>, or double-click the server.
+        </p>
+        <p>
+          The client then fetches the game files it needs. The login window
+          unlocks when they are ready.
+        </p>
+      </li>
+      <li class="detail-card">
+        <p class="eyebrow">Step 4</p>
+        <h3>Create your account</h3>
+        <p>
+          In the login window, open the <strong>Register</strong> tab. Enter an
+          account name and a password, type the password again, and choose{" "}
+          <strong>Done</strong>. You are signed in straight away; next time, use
+          the <strong>Login</strong> tab.
+        </p>
+        <p>
+          The client only lets you type what the server allows, and tells you
+          when a name or password is too short or too long. Account names must
+          be unique, so if yours is taken, try another. Accounts have no email
+          address, so choose a password you use nowhere else and keep it safe.
+        </p>
+      </li>
+      <li class="detail-card">
+        <p class="eyebrow">Step 5</p>
+        <h3>Create your character</h3>
+        <p>
+          A new account opens on the <strong>New</strong> tab. Use the{" "}
+          <strong>&lt;</strong> and <strong>&gt;</strong> buttons to choose a
+          race, choose <strong>Male</strong> or <strong>Female</strong>, type a
+          character name, and choose <strong>Done</strong>. Character names are
+          unique across the whole server.
+        </p>
+        <p>
+          Then select your character on the <strong>Characters</strong> tab and
+          choose <strong>Login</strong>, or press <kbd>Enter</kbd>.
+        </p>
+      </li>
+      <li class="detail-card">
+        <p class="eyebrow">Step 6</p>
+        <h3>Take your first steps</h3>
+        <p>
+          You arrive in the world as soon as your character logs in. Try the
+          keys below, and press <kbd>F12</kbd> or type <code>/help</code>{" "}
+          whenever you want the in-game help.
+        </p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="keys-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Controls</p>
+      <h2 id="keys-heading">Keys to know</h2>
+      <p>
+        These are the default keys. <strong>Key Settings</strong> in the{" "}
+        <kbd>Esc</kbd> menu lists every key and lets you change them.
+      </p>
+    </div>
+    <dl class="key-list">
+      <div>
+        <dt>
+          <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or keypad
+        </dt>
+        <dd>
+          Walk up, left, down, and right on the screen. The numeric keypad walks
+          in all eight directions, and keypad <kbd>5</kbd> stays in place.
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>Enter</kbd>
+        </dt>
+        <dd>
+          Open the chat line. Type a message and press <kbd>Enter</kbd> to say
+          it, or start with <code>/</code> to use a command such as{" "}
+          <code>/help</code>.
+        </dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>Tab</kbd>
+        </dt>
+        <dd>Show or hide your inventory.</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>F12</kbd>
+        </dt>
+        <dd>Open the in-game help.</dd>
+      </div>
+      <div>
+        <dt>
+          <kbd>Esc</kbd>
+        </dt>
+        <dd>
+          Open the menu: <strong>Client Settings</strong>,{" "}
+          <strong>Key Settings</strong>, <strong>Logout</strong>, and{" "}
+          <strong>Disconnect</strong>, which returns to the server list.
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="section" aria-labelledby="trouble-heading">
+    <div class="section-heading">
+      <p class="eyebrow">If something goes wrong</p>
+      <h2 id="trouble-heading">Getting unstuck</h2>
+    </div>
+    <div class="detail-grid">
+      <article class="detail-card">
+        <h3>The official server is not listed</h3>
+        <p>
+          Choose <strong>Refresh</strong> to reload the list. If Atrinik
+          Official Server is still missing and the status at the top of this
+          page says it is online, check that your connection or firewall lets
+          the game reach the internet. Otherwise, try again later.
+        </p>
+      </article>
+      <article class="detail-card">
+        <h3>“Incompatible gameplay protocol versions”</h3>
+        <p>
+          Your client and the server are from releases that cannot play
+          together. Download the release that the{" "}
+          <a href="/downloads/#classic-download">downloads page</a> shows as
+          matching the official server and replace your current client with it.
+          If the downloads page says no release matches yet, try again later.
+        </p>
+      </article>
+      <article class="detail-card">
+        <h3>The game does not start</h3>
+        <p>
+          Update your graphics drivers and check the requirements on the
+          downloads page. If it still fails, report it in the{" "}
+          <a href="https://github.com/atrinik/classic/issues">
+            Classic issue tracker
+          </a>
+          , with your system and the message you saw.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="next-heading">
+    <div class="callout">
+      <div>
+        <p class="eyebrow">One playable game</p>
+        <h2 id="next-heading">This guide is for Atrinik Classic</h2>
+        <p>
+          Classic is the game you can play today. The next-generation
+          foundations are still in development, are not a playable game yet, and
+          have no download.
+        </p>
+      </div>
+      <div class="card-actions">
+        <a class="button button--primary" href="/downloads/#classic-download">
+          Get the Classic client
+        </a>
+        <a
+          class="link-arrow"
+          href="https://github.com/atrinik/atrinik/issues/168"
+        >
+          Follow the next generation <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

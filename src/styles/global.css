@@ -137,6 +137,22 @@ li {
   max-width: 68ch;
 }
 
+kbd {
+  display: inline-block;
+  min-width: 1.7em;
+  padding: 0.02em 0.4em;
+  border: 1px solid var(--line-gold);
+  border-bottom-width: 2px;
+  border-radius: 0.3rem;
+  background: rgba(3, 11, 20, 0.55);
+  color: var(--gold-light);
+  font-family: var(--sans);
+  font-size: 0.85em;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
 code {
   border: 1px solid rgba(114, 221, 255, 0.2);
   border-radius: 0.25rem;
@@ -989,6 +1005,45 @@ main {
   );
 }
 
+.play-steps,
+.key-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  gap: 1.25rem;
+}
+
+.play-steps {
+  list-style: none;
+}
+
+.play-steps > li {
+  max-width: none;
+}
+
+.play-steps .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.key-list > div {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--line);
+  background: rgba(8, 18, 29, 0.9);
+}
+
+.key-list dt {
+  margin-bottom: 0.6rem;
+  color: var(--text);
+  font-weight: 800;
+}
+
+.key-list dd {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--muted);
+}
+
 .download-card {
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--line-gold);
@@ -1325,6 +1380,7 @@ main > .callout {
   }
 
   .site-header nav {
+    flex-wrap: wrap;
     grid-column: 1;
     grid-row: 2;
     justify-content: flex-start;
@@ -1378,6 +1434,8 @@ main > .callout {
   .split-grid,
   .download-card__intro,
   .download-guidance,
+  .play-steps,
+  .key-list,
   .callout,
   .footer-inner {
     grid-template-columns: 1fr;
@@ -1434,7 +1492,7 @@ main > .callout {
   }
 
   .site-header nav a {
-    padding-inline: 0.55rem;
+    padding-inline: 0.4rem;
   }
 
   .brand-name {
@@ -1537,7 +1595,9 @@ main > .callout {
   .project-callout,
   .detail-card,
   .download-card,
-  .callout {
+  .key-list > div,
+  .callout,
+  kbd {
     border: 1px solid CanvasText;
   }
 }

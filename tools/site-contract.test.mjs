@@ -623,8 +623,8 @@ test("presentation CSS preserves image geometry and avoids costly paint effects"
 
 test("established redirects are explicit and complete", () => {
   const valid = [
-    "/page/installing_atrinik_client* /downloads/ 301",
-    "/page/how_to_play* /downloads/ 301",
+    "/page/installing_atrinik_client* /play/ 301",
+    "/page/how_to_play* /play/ 301",
     "/page/starter_guide* /downloads/ 301",
     "/page/player_guide* /downloads/ 301",
     "/page/servers_list* /downloads/ 301",
@@ -641,6 +641,34 @@ test("established redirects are explicit and complete", () => {
     () => validateRedirects(valid.split("\n").slice(1).join("\n")),
     /incomplete/u,
   );
+  assert.throws(
+    () =>
+      validateRedirects(
+        valid.replace(
+          "/page/how_to_play* /play/",
+          "/page/how_to_play* /downloads/",
+        ),
+      ),
+    /changed/u,
+  );
+  assert.throws(
+    () =>
+      validateRedirects(
+        valid.replace("/page/team* /about/", "/page/team* /news/"),
+      ),
+    /invalid established redirect/u,
+  );
+});
+
+test("static output stays within the generated file budget", async (context) => {
+  const root = await mkdtemp(join(tmpdir(), "atrinik-website-request-test-"));
+  context.after(async () => rm(root, { recursive: true }));
+  await writeFile(join(root, "index.html"), accessibleShell);
+  for (let index = 1; index < limits.requests; index += 1)
+    await writeFile(join(root, `file-${index}.txt`), "1");
+  assert.equal((await validateDist(root)).files, limits.requests);
+  await writeFile(join(root, `file-${limits.requests}.txt`), "1");
+  await assert.rejects(validateDist(root), /static request budget exceeded/u);
 });
 
 test("static output requires intrinsic image dimensions", async (context) => {
