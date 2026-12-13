@@ -979,11 +979,15 @@ export function validatePublicCopy(text, label = "public output") {
 // HTML text-level elements, without line breaks and ruby annotations. Astro
 // drops a source line break between text and a tag, so a word that ends one
 // line and an element that starts the next run together unless the source
-// adds {" "}.
+// adds {" "}. The rule is strict: markup inside a word, such as 1<sup>st</sup>,
+// fails too. Form controls and embedded content (button, label, img, svg) are
+// deliberately left out.
 const inlineTextTags =
   "a|abbr|b|bdi|bdo|cite|code|data|del|dfn|em|i|ins|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|u|var";
 const runOnInlinePattern = new RegExp(
-  `[\\p{L}\\p{N}]<(?:${inlineTextTags})(?=[\\s/>])|<\\/(?:${inlineTextTags})\\s*>[\\p{L}\\p{N}]`,
+  // Lookarounds keep matches from consuming the shared letter, so
+  // "<code>x</code>y<span>" reports both run-ons.
+  `(?<=[\\p{L}\\p{N}])<(?:${inlineTextTags})(?=[\\s/>])|<\\/(?:${inlineTextTags})\\s*>(?=[\\p{L}\\p{N}])`,
   "giu",
 );
 

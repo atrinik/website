@@ -86,6 +86,9 @@
   `icons.json` fields), must not mention AI, agents, or the tools used to make
   the software or media; credit the author only. `validatePublicCopy` enforces
   this on `site.json`, the media and icon catalogs, and every built page.
+- Astro drops a source line break between text and a tag, so end such a line
+  with `{" "}` when the words must stay apart. `validateInlineSpacing` rejects
+  every built page where a letter or digit touches an inline text element.
 - Do not put secrets in source, static output, browser code, logs, fixtures,
   preview metadata, or `PUBLIC_` values. Protected environments use least
   privilege. Omit repository-managed analytics, tracking, cookies, ads, and

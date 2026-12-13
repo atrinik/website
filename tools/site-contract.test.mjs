@@ -998,6 +998,10 @@ test("inline elements keep the spaces around them", () => {
       html,
     );
   assert.throws(
+    () => validateInlineSpacing("<p><code>x</code>y<span>z</span></p>"),
+    /<\/code>y<span>.* \| .*<\/code>y<span>/u,
+  );
+  assert.throws(
     () => validateInlineSpacing(null),
     /invalid inline spacing input/u,
   );
