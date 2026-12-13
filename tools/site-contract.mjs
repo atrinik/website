@@ -8,8 +8,8 @@ export const limits = Object.freeze({
   cssBytes: 40_000,
   imageBytes: 700_000,
   javascriptBytes: 20_000,
-  // Every generated file, counted in docs/ARCHITECTURE.md. A new route raises
-  // this deliberately; it is not headroom.
+  // The build's current file count, itemized in docs/ARCHITECTURE.md, with no
+  // headroom: a change that adds a generated file raises it deliberately.
   requests: 19,
 });
 

@@ -68,7 +68,7 @@ const metadata = indexablePage({
         Button and tab names below appear exactly as they do in the game client.
       </p>
     </div>
-    <ol class="play-steps">
+    <ol class="play-steps" role="list">
       <li class="detail-card">
         <p class="eyebrow">Step 1</p>
         <h3>Download the client</h3>
@@ -94,8 +94,8 @@ const metadata = indexablePage({
         </p>
         <p>
           The client does not update itself. To upgrade, download the new
-          release and replace the old client; your settings live in your user
-          profile, so they stay.
+          release and replace the old client. Your settings live in your user
+          profile, so updates within the same major version keep them.
         </p>
       </li>
       <li class="detail-card">
@@ -104,8 +104,7 @@ const metadata = indexablePage({
         <p>
           The client opens on a server list. Once it has loaded, select{" "}
           <strong>Atrinik Official Server</strong> and choose{" "}
-          <strong>Play</strong>, or double-click the server. The official server
-          does not ask for an access code.
+          <strong>Play</strong>, or double-click the server.
         </p>
         <p>
           The client then fetches the game files it needs. The login window
@@ -122,10 +121,11 @@ const metadata = indexablePage({
           the <strong>Login</strong> tab.
         </p>
         <p>
-          The client refuses characters the server does not accept and tells you
-          when a name or password is too short or too long. Account names must
-          be unique, so if yours is taken, try another. Accounts have no email
-          address, so choose a password you use nowhere else and keep it safe.
+          The client only accepts the letters and symbols the server allows and
+          tells you when a name or password is too short or too long. Account
+          names must be unique, so if yours is taken, try another. Accounts have
+          no email address, so choose a password you use nowhere else and keep
+          it safe.
         </p>
       </li>
       <li class="detail-card">
@@ -171,7 +171,7 @@ const metadata = indexablePage({
         </dt>
         <dd>
           Walk up, left, down, and right on the screen. The numeric keypad walks
-          in all eight directions, and <kbd>5</kbd> stays in place.
+          in all eight directions, and keypad <kbd>5</kbd> stays in place.
         </dd>
       </div>
       <div>
@@ -219,30 +219,30 @@ const metadata = indexablePage({
         <h3>The official server is not listed</h3>
         <p>
           Choose <strong>Refresh</strong> to reload the list. If Atrinik
-          Official Server is still missing, or the status at the top of this
-          page says it is offline, it is not accepting players right now. Try
-          again later.
+          Official Server is still missing, check the status at the top of this
+          page. If it says the server is offline, try again later; if it says
+          online, check that your connection or firewall lets the game reach the
+          internet.
         </p>
       </article>
       <article class="detail-card">
-        <h3>“The server is outdated”</h3>
+        <h3>“Incompatible gameplay protocol versions”</h3>
         <p>
-          The selected server runs an older version than your client. Choose a
-          server that runs your version, or use the release that the{" "}
+          Your client and the server are from releases that cannot play
+          together. Download the release that the{" "}
           <a href="/downloads/#classic-download">downloads page</a> shows as
-          matching the official server.
+          matching the official server, and replace your old client with it.
         </p>
       </article>
       <article class="detail-card">
         <h3>The game does not start</h3>
         <p>
           Update your graphics drivers and check the requirements on the
-          downloads page. If it still fails, report it with your system and the
-          message you saw in the{" "}
+          downloads page. If it still fails, report it in the{" "}
           <a href="https://github.com/atrinik/classic/issues">
             Classic issue tracker
           </a>
-          .
+          , with your system and the message you saw.
         </p>
       </article>
     </div>

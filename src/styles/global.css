@@ -1380,6 +1380,7 @@ main > .callout {
   }
 
   .site-header nav {
+    flex-wrap: wrap;
     grid-column: 1;
     grid-row: 2;
     justify-content: flex-start;

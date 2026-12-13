@@ -656,7 +656,7 @@ test("established redirects are explicit and complete", () => {
       validateRedirects(
         valid.replace("/page/team* /about/", "/page/team* /news/"),
       ),
-    /established redirect/u,
+    /invalid established redirect/u,
   );
 });
 
