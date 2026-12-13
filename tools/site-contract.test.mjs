@@ -27,6 +27,7 @@ import {
   validateIconCatalog,
   validateHomepagePhraseSet,
   validateHomepagePresentation,
+  validateInlineSpacing,
   validateLocalMediaSource,
   validateMedia,
   validatePageMetadata,
@@ -959,5 +960,45 @@ test("public copy omits development tooling", () => {
   assert.throws(
     () => validatePublicCopy("&#1114112;"),
     /invalid character reference/u,
+  );
+});
+
+test("inline elements keep the spaces around them", () => {
+  for (const html of [
+    homepageHtml,
+    "<p>Download the file ending in <code>linux-x86_64.AppImage</code>, make it executable.</p>",
+    "<figcaption><span>Morliana</span> The Great Blue Crystal · concept artwork by Zoey Rose</figcaption>",
+    "<p>Ending in&nbsp;<code>windows-x86_64.zip</code>.</p>",
+    "<p>Run it (<code>atrinik.exe</code>), then <kbd>F12</kbd>: help.</p>",
+    "<p><strong>Linux:</strong> make it executable.</p>",
+    '<p>Founder <a href="https://example.org/">Example</a>’s game.</p>',
+    "<h2>Heading</h2>Text<p>More</p>",
+    "<p>One<br>Two<wbr>Three</p>Text<article>x</article>Text<section>y</section>Text",
+    '<p>Text</p><script type="application/ld+json">{"a":"x<span>y</span>z"}</script>',
+    '<style>a::after{content:"x<span"}</style>',
+  ])
+    assert.doesNotThrow(() => validateInlineSpacing(html), html);
+
+  for (const html of [
+    "<p>download the file ending in<code>windows-x86_64.zip</code>.</p>",
+    "<figcaption><span>Morliana</span>The Great Blue Crystal</figcaption>",
+    homepageHtml.replace("Classic <span", "Classic<span"),
+    '<p>Read the boundaries<span aria-hidden="true">→</span></p>',
+    '<p>original lead<a href="https://example.org/">Example</a>.</p>',
+    "<p>Since <strong>2009</strong>4 releases</p>",
+    "<p>Café<code>x</code></p>",
+    "<p>Word<CODE>x</CODE></p>",
+    "<p><code>x</code >y</p>",
+    "<p>Word<!-- note --><span>x</span></p>",
+    "<p>Word<script>void 0</script><em>x</em></p>",
+  ])
+    assert.throws(
+      () => validateInlineSpacing(html, "page.html"),
+      /^Error: page\.html runs text into an inline element: /u,
+      html,
+    );
+  assert.throws(
+    () => validateInlineSpacing(null),
+    /invalid inline spacing input/u,
   );
 });
