@@ -994,11 +994,16 @@ const runOnInlinePattern = new RegExp(
 export function validateInlineSpacing(html, label = "page") {
   if (typeof html !== "string") throw new Error("invalid inline spacing input");
   // Comments, scripts, and styles render nothing, so text on either side of
-  // them still meets.
-  const rendered = html.replaceAll(
-    /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>/giu,
-    "",
-  );
+  // them still meets. Repeat until stable so that removing one cannot join
+  // the pieces of another. The result is only scanned, never emitted.
+  let rendered = html;
+  for (let previous; previous !== rendered;) {
+    previous = rendered;
+    rendered = rendered.replaceAll(
+      /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>/giu,
+      "",
+    );
+  }
   const runOn = [...rendered.matchAll(runOnInlinePattern)].map(
     ({ 0: match, index }) =>
       rendered

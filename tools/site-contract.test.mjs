@@ -991,6 +991,7 @@ test("inline elements keep the spaces around them", () => {
     "<p><code>x</code >y</p>",
     "<p>Word<!-- note --><span>x</span></p>",
     "<p>Word<script>void 0</script><em>x</em></p>",
+    "<p>Word<!<!-- a -->-- b --><em>x</em></p>",
   ])
     assert.throws(
       () => validateInlineSpacing(html, "page.html"),
