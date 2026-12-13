@@ -9,7 +9,7 @@ export const limits = Object.freeze({
   imageBytes: 700_000,
   javascriptBytes: 20_000,
   // The build's current file count, itemized in docs/ARCHITECTURE.md, with no
-  // headroom: a change that adds a generated file raises it deliberately.
+  // headroom: a change that adds or removes a generated file updates it.
   requests: 19,
 });
 

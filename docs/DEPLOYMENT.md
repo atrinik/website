@@ -224,9 +224,9 @@ npm run deploy:dry-run
 Verify `/`, `/about/`, `/downloads/`, `/play/`, `/licenses/`, `/404.html`,
 `_headers`, `_routes.json`, the `/page/how_to_play` and
 `/page/installing_atrinik_client` redirects to `/play/`, the `/api` checks
-above, narrow and desktop keyboard behavior, no-JavaScript rendering, TLS, the apex
-canonical, and the permanent `www` redirect. Compare `dist/` with production
-and preview responses, recording provider-injected scripts, beacons,
+above, narrow and desktop keyboard behavior, no-JavaScript rendering, TLS, the
+apex canonical, and the permanent `www` redirect. Compare `dist/` with
+production and preview responses, recording provider-injected scripts, beacons,
 `Set-Cookie`, browser storage, and CSP outcomes.
 
 Production health means the canonical root serves the reviewed `main` revision

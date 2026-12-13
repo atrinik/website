@@ -4,16 +4,16 @@ Astro compiles typed local data and `.astro` templates to static HTML and CSS.
 Two narrow dynamic pieces, defined by
 [atrinik/website#75](https://github.com/atrinik/website/issues/75), sit beside
 that static output: Cloudflare Pages Functions that answer only `/api/*`, and
-one self-hosted module script that progressively enhances the home,
-downloads, and play pages. Every page remains complete without either.
-Besides that module, the only permitted `script` element is inert `type="application/ld+json"`
-data generated locally with `<`, `>`, `&`, and JavaScript line separators
-escaped before raw HTML insertion. `src/data` is the schema-validated catalog
-input, the typed metadata factory owns page identity, and `.astro` templates
-contain authored page prose. Closed validators reject unknown media/icon fields
-and unsafe coordinates before rendering. Cloudflare can transform a deployed
-response after this build boundary; provider-injected security or performance
-code is not part of `dist/` and is audited separately.
+one self-hosted module script that progressively enhances the home, downloads,
+and play pages. Every page remains complete without either. Besides that
+module, the only permitted `script` element is inert
+`type="application/ld+json"` data generated locally with `<`, `>`, `&`, and
+JavaScript line separators escaped before raw HTML insertion. `src/data` is the
+schema-validated catalog input, the typed metadata factory owns page identity,
+and `.astro` templates contain authored page prose. Closed validators reject
+unknown media/icon fields and unsafe coordinates before rendering. Cloudflare
+can transform a deployed response after this build boundary; provider-injected
+security or performance code is not part of `dist/` and is audited separately.
 
 Every indexable page supplies an explicit metadata object with a unique title,
 description, canonical route, index policy, and matched Open Graph/Twitter
@@ -201,8 +201,8 @@ stylesheet, the hashed Classic module, four catalogued WebP images, two SVG
 icons, `robots.txt`, `sitemap.xml`, `_headers`, `_redirects`, and
 `_routes.json`. It rose from 18 to 19 when
 [atrinik/website#28](https://github.com/atrinik/website/issues/28) added
-`/play/`. A change that adds a generated file raises the cap deliberately and
-updates this list; the byte budgets stay fixed.
+`/play/`. A change that adds or removes a generated file updates the cap and
+this list deliberately; the byte budgets stay fixed.
 
 Published image filenames are content-addressed for immutable caching, and
 images below the fold are lazy-loaded. Artwork uses its intrinsic aspect ratio
