@@ -11,6 +11,7 @@ import {
   validateIconCatalog,
   validateHomepagePhraseSet,
   validateHomepagePresentation,
+  validateInlineSpacing,
   validateLocalMediaSource,
   validateMedia,
   validatePageMetadata,
@@ -274,6 +275,7 @@ if (mode === "dist") {
     }
     const html = await readFile(path, "utf8");
     validatePublicCopy(html, relativePath);
+    validateInlineSpacing(html, relativePath);
     const faviconLinks = [
       ...html.matchAll(
         /<link rel="icon" href="\/favicon\.svg" type="image\/svg\+xml" sizes="any"\s*\/?>/gu,

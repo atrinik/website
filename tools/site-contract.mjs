@@ -975,3 +975,43 @@ export function validatePublicCopy(text, label = "public output") {
       `${label} mentions development tooling in public copy: ${match[0]}`,
     );
 }
+
+// HTML text-level elements, without line breaks and ruby annotations. Astro
+// drops a source line break between text and a tag, so a word that ends one
+// line and an element that starts the next run together unless the source
+// adds {" "}. The rule is strict: markup inside a word, such as 1<sup>st</sup>,
+// fails too. Form controls and embedded content (button, label, img, svg) are
+// deliberately left out.
+const inlineTextTags =
+  "a|abbr|b|bdi|bdo|cite|code|data|del|dfn|em|i|ins|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|u|var";
+const runOnInlinePattern = new RegExp(
+  // Lookarounds keep matches from consuming the shared letter, so
+  // "<code>x</code>y<span>" reports both run-ons.
+  `(?<=[\\p{L}\\p{N}])<(?:${inlineTextTags})(?=[\\s/>])|<\\/(?:${inlineTextTags})\\s*>(?=[\\p{L}\\p{N}])`,
+  "giu",
+);
+
+export function validateInlineSpacing(html, label = "page") {
+  if (typeof html !== "string") throw new Error("invalid inline spacing input");
+  // Comments, scripts, and styles render nothing, so text on either side of
+  // them still meets. Repeat until stable so that removing one cannot join
+  // the pieces of another. The result is only scanned, never emitted.
+  let rendered = html;
+  for (let previous; previous !== rendered;) {
+    previous = rendered;
+    rendered = rendered.replaceAll(
+      /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>/giu,
+      "",
+    );
+  }
+  const runOn = [...rendered.matchAll(runOnInlinePattern)].map(
+    ({ 0: match, index }) =>
+      rendered
+        .slice(Math.max(0, index - 20), index + match.length + 20)
+        .replaceAll(/\s+/gu, " "),
+  );
+  if (runOn.length > 0)
+    throw new Error(
+      `${label} runs text into an inline element: ${runOn.join(" | ")}`,
+    );
+}
