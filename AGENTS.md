@@ -105,7 +105,7 @@
   headings/labels/errors, zoom/reflow, reduced motion, and screen-reader use.
   Enforce page/image/font/script/request and representative mobile/desktop
   performance budgets. Generated output is disposable and untracked.
-- `atrinik/atrinik#168` is the program roadmap; local issues/milestones own
+- `atrinik/classic#684` is the program roadmap; local issues/milestones own
   website delivery. Do not copy M1-M6 schedules into this guide.
 - Run the current pinned aggregate commands:
 
