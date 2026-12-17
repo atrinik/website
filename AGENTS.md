@@ -143,9 +143,9 @@
   preserve all other validation and security checks.
 
 - Build and test with repository validation (the `atrinik/atrinik` workspace
-  wrapper is retired); a website-only change has no game runtime proof. Coordinate
-  meaningful dependency/toolchain/Action/image/validation changes with their
-  owners and preserve standard locks/integrity manifests.
+  wrapper is retired); a website-only change has no game runtime proof.
+  Coordinate meaningful dependency/toolchain/Action/image/validation changes
+  with their owners and preserve standard locks/integrity manifests.
 - Commits/PR titles use Conventional Commits; semantic-release owns releases.
   Deployment handoffs name preview, revision, inputs, checks, environment,
   health, rollback, and anything not exercised.
