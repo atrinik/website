@@ -24,8 +24,8 @@
   },
   "externalLinks": [
     {
-      "label": "Project workspace",
-      "url": "https://github.com/atrinik/atrinik"
+      "label": "Atrinik on GitHub",
+      "url": "https://github.com/atrinik"
     },
     {
       "label": "Classic source",
@@ -33,7 +33,7 @@
     },
     {
       "label": "Replacement roadmap",
-      "url": "https://github.com/atrinik/atrinik/issues/168"
+      "url": "https://github.com/atrinik/classic/issues/684"
     },
     {
       "label": "Website source",

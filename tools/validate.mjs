@@ -135,7 +135,7 @@ for (const link of site.externalLinks) {
   if (
     url.protocol !== "https:" ||
     url.hostname !== "github.com" ||
-    !url.pathname.startsWith("/atrinik/")
+    !(url.pathname === "/atrinik" || url.pathname.startsWith("/atrinik/"))
   )
     throw new Error("external link not allowlisted");
 }
