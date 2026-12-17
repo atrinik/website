@@ -4,8 +4,7 @@
 
 - This repository solely owns atrinik.org: the evidence-gated MIT
   Astro/TypeScript site, public content, deployment configuration, and recovery
-  docs. Keep it independently buildable/deployable; the wrapper never owns
-  Astro source.
+  docs. Keep it independently buildable/deployable.
 - Use static Astro output, semantic HTML/CSS/Markdown, and structured data.
   [atrinik/website#75](https://github.com/atrinik/website/issues/75) defines
   the only dynamic surface: Cloudflare Pages Functions under `/api/*` only
@@ -143,11 +142,10 @@
   of existing risk, before merge. This adds no required human approval gate;
   preserve all other validation and security checks.
 
-- Wrapper replacement build adapters are not available yet. Use repository
-  validation; a website-only change has no game topology/state proof. Coordinate
-  meaningful dependency/toolchain/Action/image/validation changes with their
-  owners and preserve standard locks/integrity manifests. Wrapper supply-chain
-  inventories are optional diagnostics; catalog updates never gate PR readiness.
+- Build and test with repository validation (the `atrinik/atrinik` workspace
+  wrapper is retired); a website-only change has no game runtime proof.
+  Coordinate meaningful dependency/toolchain/Action/image/validation changes
+  with their owners and preserve standard locks/integrity manifests.
 - Commits/PR titles use Conventional Commits; semantic-release owns releases.
   Deployment handoffs name preview, revision, inputs, checks, environment,
   health, rollback, and anything not exercised.
