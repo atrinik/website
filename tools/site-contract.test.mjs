@@ -759,6 +759,20 @@ test("static output rejects scripts, broken links, and excessive files", async (
     ),
   );
   await assert.rejects(validateDist(root), /external link origin/u);
+  // The organization page itself is allowed; look-alike paths are not.
+  for (const [href, allowed] of [
+    ["https://github.com/atrinik", true],
+    ["https://github.com/atrinik/classic", true],
+    ["https://github.com/atrinikfoo", false],
+    ["https://github.com/atrinik.evil/x", false],
+  ]) {
+    await writeFile(
+      join(root, "index.html"),
+      accessibleShell.replace("</main>", `<a href="${href}">GitHub</a></main>`),
+    );
+    if (allowed) await assert.doesNotReject(validateDist(root));
+    else await assert.rejects(validateDist(root), /external link origin/u);
+  }
   const releaseNotes = "https://github.com/atrinik/classic/releases/tag/v1.2.3";
   await writeFile(
     join(root, "index.html"),

@@ -29,7 +29,7 @@ reuse follows the [local record](PROVENANCE.md) and
 admitted destination material may be MIT-relicensed, while the Classic
 repository remains GPL-distributed. The foundations are not yet a complete game
 release.
-Follow the [replacement roadmap](https://github.com/atrinik/atrinik/issues/168)
+Follow the [replacement roadmap](https://github.com/atrinik/classic/issues/684)
 for current readiness.
 
 The four images on atrinik.org are concept artwork by Zoey Rose. They are
@@ -148,4 +148,4 @@ scripts, cookies, and CSP. Ordinary static responses retain a same-origin
 third-party scripts; audit the actual production response as described in
 `docs/DEPLOYMENT.md`.
 
-The replacement roadmap is [atrinik/atrinik#168](https://github.com/atrinik/atrinik/issues/168).
+The replacement roadmap is [atrinik/classic#684](https://github.com/atrinik/classic/issues/684).

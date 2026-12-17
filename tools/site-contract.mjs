@@ -844,7 +844,7 @@ export async function validateDist(
             throw new Error(`broken internal link ${target} in ${path}`);
         } else if (
           url.hostname === "github.com" &&
-          url.pathname.startsWith("/atrinik/")
+          (url.pathname === "/atrinik" || url.pathname.startsWith("/atrinik/"))
         ) {
           if (
             (url.pathname.includes("/releases/download/") ||
